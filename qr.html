@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Anggota — Jumpa Jiwa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+*{box-sizing:border-box}body{margin:0;padding:28px 16px;background:#fffaf3;color:#51465d;font-family:'DM Sans',sans-serif}
+main{max-width:980px;margin:auto}.head{text-align:center;margin-bottom:24px}
+h1{font:700 30px 'Playfair Display',serif;margin:8px 0}.hint{color:#95899e;font-size:14px;line-height:1.6}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px}
+button{border:0;border-radius:99px;padding:12px 18px;background:#8e78a3;color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#f0e7f4;color:#6c5a7c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.item{background:white;border:1px solid #eee5ef;border-radius:18px;padding:16px;text-align:center;break-inside:avoid}
+.name{font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center;justify-content:center}
+.qr{margin:10px auto;width:150px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.url{font-size:10px;color:#95899e;overflow-wrap:anywhere}
+.note{margin:22px auto;text-align:center;color:#95899e;font-size:12px}
+@media print{body{padding:0;background:white}.actions,.hint,.note{display:none}.item{border:1px solid #ddd;box-shadow:none}.grid{grid-template-columns:repeat(3,1fr);gap:8px}h1{font-size:22px}}
+</style>
+</head>
+<body><main>
+<header class="head">
+<div style="color:#a58caf;font-size:11px;letter-spacing:2px;font-weight:700">JUMPA JIWA · SPECIAL FOR YOU</div>
+<h1>QR Code Anggota ♡</h1>
+<p class="hint">Setelah website dipublikasikan, halaman ini otomatis membuat QR Code pribadi untuk setiap anggota.<br>Gunakan tombol cetak untuk menyimpan atau mencetak semuanya.</p>
+</header>
+<div class="actions"><button onclick="window.print()">Cetak / Simpan PDF</button><button class="secondary" onclick="location.reload()">Muat ulang QR</button></div>
+<section class="grid" id="grid"></section>
+<p class="note" id="status">Menyiapkan QR Code…</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const members=[
+["Muhammad Fakhri","muhammad-fakhri"],
+["Azza Shofia Nurjanah","azza-shofia-nurjanah"],
+["Faza Nabila","faza-nabila"],
+["Muhammad Aldauri Harri Mahrus","muhammad-aldauri-harri-mahrus"],
+["Muhammad Beryl","muhammad-beryl"],
+["Muhammad Ichlasul Amal","muhammad-ichlasul-amal"],
+["Siti Annisa Nur Ayunda","siti-annisa-nur-ayunda"],
+["Adellia Agustina","adellia-agustina"],
+["Bunga Citra Lestari","bunga-citra-lestari"],
+["Dinda Aulia Elvariani","dinda-aulia-elvariani"],
+["Safira Ramadhani","safira-ramadhani"],
+["Syera Mutiya Warida","syera-mutiya-warida"],
+["Syifa Miranda Amir","syifa-miranda-amir"]
+];
+const grid=document.getElementById("grid");
+const base=location.origin+location.pathname.replace(/qr\.html?$/,"");
+members.forEach(([name,slug])=>{
+ const url=base+"?to="+encodeURIComponent(slug);
+ const card=document.createElement("article");card.className="item";
+ const title=document.createElement("div");title.className="name";title.textContent=name;
+ const qr=document.createElement("div");qr.className="qr";
+ const link=document.createElement("div");link.className="url";link.textContent=url;
+ card.append(title,qr,link);grid.appendChild(card);
+ if(window.QRCode){new QRCode(qr,{text:url,width:150,height:150,colorDark:"#51465d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});}
+ else{qr.textContent="QR gagal dimuat. Periksa internet.";}
+});
+document.getElementById("status").textContent="Total "+members.length+" QR Code · Simpan halaman ini sebagai PDF atau cetak setelah website online.";
+</script></body></html>

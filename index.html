@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Reminder — Jumpa Jiwa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--ink:#51465d;--muted:#95899e;--lilac:#e9def3;--pink:#f8e5e8;--cream:#fffaf3;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 12% 12%,#f9e7e8 0,transparent 28%),radial-gradient(circle at 88% 80%,#e7def5 0,transparent 30%),var(--cream);font-family:'DM Sans',sans-serif;color:var(--ink)}
+.card{width:min(100%,430px);background:rgba(255,255,255,.88);border:1px solid #f0e8f0;border-radius:30px;padding:30px 25px 24px;text-align:center;box-shadow:0 18px 55px #78658a18;position:relative;overflow:hidden}
+.card:before,.card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#f7e8ed;opacity:.55;z-index:0}
+.card:before{top:-45px;left:-35px}.card:after{bottom:-50px;right:-35px;background:#e9e1f4}
+.content{position:relative;z-index:1}
+.tag{display:inline-block;background:#f5edf8;color:#8b759d;border-radius:99px;padding:7px 13px;font-size:11px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase}
+.photo{width:184px;height:230px;border-radius:24px;margin:23px auto 15px;background:linear-gradient(140deg,#f6dfe7,#e8ddf4);border:5px solid white;box-shadow:0 5px 18px #78658a20;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8d789b;font-size:31px;font-family:'Playfair Display',serif}
+.photo img{width:100%;height:100%;object-fit:cover}
+h1{font:700 30px 'Playfair Display',serif;margin:8px 0 5px;line-height:1.2}
+.sub{font-size:13px;color:var(--muted);margin:0 0 22px}
+.note{background:#fff8f7;border:1px solid #f5e7e8;border-radius:20px;padding:19px 18px;text-align:left}
+.note p{font-size:14px;line-height:1.75;margin:0 0 10px}.note p:last-child{margin:0}
+.spark{font-size:18px;color:#c69bb2;margin:17px 0 8px}
+.footer{font-size:12px;color:#a397a9;line-height:1.6}
+.small{font-size:10px;letter-spacing:1.8px;color:#b29eae;text-transform:uppercase;margin-top:20px}
+.missing{font-size:13px;color:#8f8197;padding:20px}
+</style>
+</head>
+<body>
+<main class="card"><div class="content">
+<div class="tag">a little reminder · jumpa jiwa</div>
+<div class="photo" id="photo"></div>
+<h1 id="name">Untuk kamu ♡</h1>
+<p class="sub">a little note, just for you ♡</p>
+<section class="note" id="message"></section>
+<div class="spark">✿ &nbsp; ♡ &nbsp; ✿</div>
+<div class="footer">Terima kasih sudah menjadi bagian dari perjalanan ini.<br>Semoga kamu selalu menemukan alasan untuk tersenyum.</div>
+<div class="small">you matter, always.</div>
+</div></main>
+<script>
+const members = [
+ {name:"Muhammad Fakhri",slug:"muhammad-fakhri",photo:"muhammad-fakhri.jpg",message:[
+ "Makasih yaaa karena selama ini udah berusaha sekuat itu. Makasih karena masih mau hadir, masih mau peduli, dan masih berusaha jadi orang yang bisa diandalkan buat orang-orang di sekitarmu. Tapi, boleh nggak kali ini aku ingetin sesuatu?",
+ "Kamu nggak harus selalu kuat sendirian, yaaa. Nggak harus selalu jadi orang yang mengerti keadaan orang lain, sementara keadaanmu sendiri kadang nggak ada yang benar-benar tahu. Kamu juga boleh capek, boleh ngerasa nggak baik-baik aja, boleh cerita tanpa harus takut dianggap berlebihan.",
+ "Aku tahu mungkin ada saatnya kamu ngerasa semuanya harus dihadapi sendiri. Rasanya kayak selalu ada buat orang lain, tapi ketika kamu sendiri butuh seseorang, entah harus cerita ke siapa. Tapi aku harap kamu nggak benar-benar percaya kalau kamu sendirian, yaaa.",
+ "Hei, aku ada kok! Kalau mau cerita, cerita aja. Nggak harus selalu punya solusi, nggak harus selalu tahu harus ngomong apa. Kadang kita cuma perlu didengerin, dan itu nggak apa-apa banget. Kamu juga nggak perlu nunggu sampai semuanya terasa berat baru boleh cerita.",
+ "Terima kasih udah jadi Fakhri yang selama ini aku kenal. Jangan terlalu keras sama diri sendiri, yaaa. Kamu nggak harus membuktikan apa-apa untuk bisa dihargai dan disayangi. Bahkan ketika lagi nggak produktif, lagi lelah, atau lagi nggak punya tenaga buat siapa-siapa, kamu tetap berharga.",
+ "Semoga ke depannya kamu bisa lebih sering menemukan orang-orang yang juga mau mendengarkanmu, menemanimu, dan membuatmu merasa nggak harus menghadapi semuanya sendirian.",
+ "Dan satu lagi, jangan lupa kalau kamu juga pantas dijaga, bukan cuma menjaga orang lain.",
+ "Pelan-pelan aja yaaa. I'm here, okay? You don't have to figure everything out alone. ♡"
+ ]},
+ {name:"Azza Shofia Nurjanah",slug:"azza-shofia-nurjanah",photo:"azza-shofia-nurjanah.jpg",message:["Kehadiranmu punya arti, bahkan lewat hal-hal kecil yang mungkin nggak selalu kamu sadari.","Terus jadi diri sendiri, ya. Kamu nggak harus sempurna untuk bisa membawa kebaikan.","Semoga perjalanan ini jadi tempat yang menyenangkan untuk tumbuh dan berbagi."]},
+ {name:"Faza Nabila",slug:"faza-nabila",photo:"faza-nabila.jpg",message:["Terima kasih sudah memilih untuk hadir dan ikut mengambil bagian dalam perjalanan ini.","Jangan lupa menghargai setiap proses kecil yang sudah kamu lewati. Itu tetap berarti.","Semoga kamu selalu punya ruang untuk belajar, tertawa, dan menjadi versi dirimu yang semakin baik."]},
+ {name:"Muhammad Aldauri Harri Mahrus",slug:"muhammad-aldauri-harri-mahrus",photo:"muhammad-aldauri-harri-mahrus.jpg",message:["Mungkin kamu nggak selalu sadar, tapi kontribusimu bisa membuat suasana dan perjalanan orang lain jadi lebih baik.","Nggak perlu selalu punya semua jawaban. Berani belajar dan tetap hadir juga sudah hebat.","Semoga kamu menikmati setiap cerita yang sedang kita bangun bersama."]},
+ {name:"Muhammad Beryl",slug:"muhammad-beryl",photo:"muhammad-beryl.jpg",message:["Ada hal baik dari dirimu yang mungkin terlihat sederhana, tetapi tetap punya tempat tersendiri.","Tetap percaya pada kemampuanmu, sambil memberi dirimu kesempatan untuk terus belajar.","Semoga setiap pertemuan di perjalanan ini meninggalkan cerita baik untukmu."]},
+ {name:"Muhammad Ichlasul Amal",slug:"muhammad-ichlasul-amal",photo:"muhammad-ichlasul-amal.jpg",message:["Terima kasih sudah membawa dirimu dan energi baikmu ke dalam perjalanan Jumpa Jiwa.","Kalau suatu hari terasa melelahkan, ingat bahwa kamu boleh beristirahat tanpa merasa gagal.","Semoga kamu selalu menemukan makna dalam hal-hal baik yang kamu lakukan."]},
+ {name:"Siti Annisa Nur Ayunda",slug:"siti-annisa-nur-ayunda",photo:"siti-annisa-nur-ayunda.jpg",message:["Kehadiranmu adalah bagian dari cerita yang sedang kita rangkai bersama, dan itu berharga.","Kamu boleh bertumbuh dengan ritmemu sendiri. Nggak perlu membandingkan perjalananmu dengan siapa pun.","Semoga ada banyak momen hangat dan pengalaman baik yang kamu bawa pulang."]},
+ {name:"Adellia Agustina",slug:"adellia-agustina",photo:"adellia-agustina.jpg",message:["Terima kasih sudah menjadi bagian dari ruang kecil yang sedang kita bangun bersama.","Jangan mengecilkan hal baik yang kamu lakukan. Kadang dampaknya lebih besar dari yang kamu kira.","Semoga kamu selalu merasa diterima, dihargai, dan punya ruang untuk berkembang."]},
+ {name:"Bunga Citra Lestari",slug:"bunga-citra-lestari",photo:"bunga-citra-lestari.jpg",message:["Ada keunikan dalam caramu hadir, dan semoga kamu nggak pernah merasa harus menjadi orang lain untuk diterima.","Tetap bawa rasa ingin tahu dan kebaikanmu ke mana pun kamu melangkah.","Semoga perjalanan ini memberimu banyak alasan untuk bangga pada dirimu sendiri."]},
+ {name:"Dinda Aulia Elvariani",slug:"dinda-aulia-elvariani",photo:"dinda-aulia-elvariani.jpg",message:["Terima kasih sudah ikut mewarnai perjalanan ini dengan kehadiranmu.","Saat kamu merasa belum melakukan cukup banyak, ingat bahwa usaha kecil yang tulus tetap punya arti.","Semoga kamu bertemu banyak hal baik, teman baik, dan versi dirimu yang semakin kuat."]},
+ {name:"Safira Ramadhani",slug:"safira-ramadhani",photo:"safira-ramadhani.jpg",message:["Kamu nggak harus selalu terlihat baik-baik saja untuk tetap menjadi seseorang yang berarti.","Hargai prosesmu sendiri. Bertumbuh pelan-pelan tetaplah bertumbuh.","Semoga setiap langkah di perjalanan ini terasa hangat dan penuh hal yang bisa dikenang."]},
+ {name:"Syera Mutiya Warida",slug:"syera-mutiya-warida",photo:"syera-mutiya-warida.jpg",message:["Terima kasih sudah hadir dengan caramu sendiri. Kehadiranmu ikut melengkapi cerita Jumpa Jiwa.","Tetap beri dirimu kesempatan untuk mencoba, salah, belajar, lalu mencoba lagi.","Semoga kamu selalu ingat bahwa dirimu layak dihargai, termasuk oleh dirimu sendiri."]},
+ {name:"Syifa Miranda Amir",slug:"syifa-miranda-amir",photo:"syifa-miranda-amir.jpg",message:["Senang rasanya kamu menjadi bagian dari perjalanan ini. Ada banyak hal baik yang bisa tumbuh dari kebersamaan.","Kamu nggak harus melakukan semuanya sekaligus. Satu langkah kecil pun tetap sebuah kemajuan.","Semoga kamu pulang dari setiap kegiatan dengan hati yang lebih hangat dan cerita yang menyenangkan."]}
+];
+const params=new URLSearchParams(location.search);
+const slug=params.get("to");
+const member=members.find(m=>m.slug===slug)||members[0];
+document.getElementById("name").textContent=member.slug==="muhammad-fakhri" ? "Halloooo Fakhdeeeee!! ♡" : "Hi, "+member.name+"! ♡";
+document.getElementById("message").innerHTML=member.message.map(t=>"<p>"+t+"</p>").join("");
+const photo=document.getElementById("photo");
+photo.textContent=member.name.split(" ").map(x=>x[0]).slice(0,2).join("");
+const img=new Image();
+img.onload=()=>{photo.textContent="";photo.appendChild(img)};
+img.onerror=()=>{};
+img.src=member.photo;
+</script>
+</body>
+</html>
